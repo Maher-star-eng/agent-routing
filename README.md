@@ -103,7 +103,7 @@ Or see the idea in about 150 lines of Python:
 
 ```bash
 pip install numpy
-python demo/toy.py                        # 34.0 points for the cheapest order, 46.6 after prices + beam
+python demo/toy.py       # cheapest order: 34.0 points, prices + beam: 46.6
 ```
 
 | Path | What is there |
