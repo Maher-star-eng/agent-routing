@@ -53,7 +53,7 @@ The program stops after 4.42 of the 5 seconds of processor time.
 | Learn from the search before | `hind2` |
 | Solve the last 120 places again | `repair` |
 
-`src/solver.cpp` and `submission/2291A.cpp` are the same program. The second one has short names and no comments, because of the size limit.
+`src/solver.cpp` and `submission/2291A.cpp` are the same program. The second one has short names and no comments, because of the size limit. The first one has one extra cast, so that it also builds on Linux.
 
 ## Limits
 

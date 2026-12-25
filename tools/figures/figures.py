@@ -54,7 +54,7 @@ def beam():
         for c in range(len(parents[k])):
             on = alive[k][c]
             g += f'<circle cx="{X(k):.1f}" cy="{Y(c)}" r="5" fill="{BLUE if on else BG}" stroke="{BLUE}" stroke-width="1.5" opacity="{1 if on else .55}"/>'
-        b += f'<g class="s" style="animation-delay:{k * .32:.2f}s">{g}</g>'
+        b += f'<g class="s" style="animation-name:a{k}">{g}</g>'
     d = f"M{X(0):.1f} {Y(rank[0])}" + "".join(f" C{(X(k-1)+X(k))/2:.1f} {Y(rank[k-1])} {(X(k-1)+X(k))/2:.1f} {Y(rank[k])} {X(k):.1f} {Y(rank[k])}" for k in range(1, n))
     b += f'<path class="w" pathLength="1" d="{d}" fill="none" stroke="{AMBER}" stroke-width="4" stroke-linecap="round"/>'
     y = Y(width - 1) + 46
@@ -62,8 +62,9 @@ def beam():
     b += (f'<circle cx="255" cy="{y-5}" r="5" fill="{BLUE}"/>' + text(268, y, "leads to a finished order", 15, SOFT) + f'<circle cx="468" cy="{y-5}" r="5" fill="{BG}" stroke="{BLUE}" stroke-width="1.5"/>'
           + text(481, y, "dies out later", 15, SOFT) + f'<path d="M610 {y-5} h26" stroke="{AMBER}" stroke-width="4"/>' + text(646, y, "the winner", 15, SOFT))
     save("beam.svg", 1000, y + 26, "Animated: a real small beam search. The order that wins was not always the leader on the way", b,
-         "@media (prefers-reduced-motion:no-preference){.s{animation:a 9s infinite both}.w{stroke-dasharray:1;animation:p 9s infinite both}}"
-         "@keyframes a{0%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}@keyframes p{0%,55%{stroke-dashoffset:1;opacity:0}56%{opacity:1}72%,96%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}")
+         "@media (prefers-reduced-motion:no-preference){.s{animation:a0 10s infinite both}.w{stroke-dasharray:1;animation:p 10s infinite both}}"
+         + "".join(f"@keyframes a{k}{{0%,{k * 3.4:.1f}%{{opacity:0}}{k * 3.4 + 3:.1f}%,96%{{opacity:1}}100%{{opacity:0}}}}" for k in range(n)) +
+         "@keyframes p{0%,55%{stroke-dashoffset:1;opacity:0}56%{opacity:1}72%,96%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}")
     print("beam.svg: rank of the winner", [r + 1 for r in rank])
 
 

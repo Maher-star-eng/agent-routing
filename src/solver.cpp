@@ -1030,7 +1030,7 @@ void setRef(const int* r, int H) {
 }
 void initPL() {
   for (int e = 0; e < NE; e++) cw_[e].clear();
-  if (!Kp) Kp = (float*)_mm_malloc(max(sizeof(float) * NE * 504 * 504, 3ULL * (N + 2) * BX), 64);
+  if (!Kp) Kp = (float*)_mm_malloc(max<size_t>(sizeof(float) * NE * 504 * 504, 3ULL * (N + 2) * BX), 64);
   static int iv[MX];
   for (int i = 0; i < N; i++) iv[perm_[i]] = i;
   n8 = (N + 7) & ~7;

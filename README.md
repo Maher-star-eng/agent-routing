@@ -6,9 +6,8 @@
 *Multi-Agent Collaboration Routing* problem of the [ICPC 2026 Online Challenge 2, powered by Huawei](https://codeforces.com/contest/2291)
 (December 8 to 22, 2026), built by a team of AI agents that I led.
 
-| | |
+| Public score | 915.10 (first place: 915.41) |
 |---|---|
-| **Public score** | **915.10**. First place: 915.41 |
 | **Public place** | **24th of 7,341**, provisional: the final on 100 hidden tests is still open |
 | **Last big test** | 3,887 new files, **0 invalid answers** |
 | **Limits** | 5 s, 256 MB, one file of at most 65,535 characters |
@@ -21,7 +20,11 @@ The agents work one after the other, and every agent reads everything that was w
 - **Cost:** reading costs money, so agents that write a lot should come late.
 - **Risk:** some neighbours are a bad idea.
 
-$$\text{points} = 100 \cdot \frac{Q+G}{U} \cdot e^{-\text{Cost}/B} \cdot e^{-0.002\,E}$$
+```math
+\text{points} = 100 \cdot \frac{Q+G}{U} \cdot e^{-\text{Cost}/B} \cdot e^{-0.002 E}
+```
+
+<sub>Q: quality of the agents, G: sum of the gains, U: the most that Q + G could be, B: budget, E: sum of the risks</sub>
 
 There are strict rules too: who must come before whom, a first and a last allowed place for every agent, and a budget.
 **One broken rule gives 0 points.** And 500 agents have about 10<sup>1134</sup> possible orders.
@@ -106,7 +109,7 @@ python demo/toy.py                        # 34.0 points for the cheapest order, 
 | Path | What is there |
 |---|---|
 | [`src/solver.cpp`](src/solver.cpp) | The solver, readable form |
-| [`submission/2291A.cpp`](submission/2291A.cpp) | The same program as submitted, squeezed under the size limit |
+| [`submission/2291A.cpp`](submission/2291A.cpp) | The file as submitted, squeezed under the size limit. Builds with GCC on Windows, like on the judge |
 | [`demo/toy.py`](demo/toy.py) | Small teaching version |
 | [`tools/`](tools) | Test maker, checker, benchmark, and the scripts that draw the pictures |
 | [`docs/how-it-works.md`](docs/how-it-works.md) | The method in detail, and its limits |
