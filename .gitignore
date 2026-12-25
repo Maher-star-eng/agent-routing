@@ -1,0 +1,4 @@
+*.exe
+*.o
+/solver
+__pycache__/

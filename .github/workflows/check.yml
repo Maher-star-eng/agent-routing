@@ -1,0 +1,16 @@
+name: check
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: grep -m1 "model name" /proc/cpuinfo && grep -qm1 avx2 /proc/cpuinfo
+      - name: Build, solve 6 test files, check every answer
+        run: python3 tools/bench.py --cxx g++-13
+      - name: The submitted file
+        run: python3 tools/bench.py --cxx g++-13 --solver submission/2291A.cpp --families mixed,cons --n 500
+      - name: Teaching version
+        run: pip install numpy && python3 demo/toy.py
