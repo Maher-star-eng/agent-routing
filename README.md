@@ -89,6 +89,23 @@ decided what we submitted. AI tools were allowed by the rules of the challenge. 
 - **The author is not the judge.** Other agents repeated the tests. For the last versions, two independent judges both had to say yes.
 - **Write down what failed,** so nobody tries it twice.
 
+### Which AI model did what?
+
+![Points each model brought, with ranges](docs/images/ai-team.svg)
+
+| Model | Its role | From zero, alone | Later: points it brought | Promises that held |
+|---|---|---:|---:|---:|
+| Claude Opus | the inventor | 903.4 | 9.1 | 18 of 25 |
+| Gemini Neon | the hard worker | 896.3 | 2.3 | 15 of 23 |
+| Claude Fable | one big hit | 898.5 | 1.6 | 2 of 4 |
+| Gemini Carbon | weak start, one good part | 879.9 | 0.9 | 6 of 8 |
+| GPT Astra | the careful judge | 902.6 | 0.5 | 6 of 6 |
+| Claude Sonnet | the clean builder | did not take part | 0.1 | 6 of 7 |
+
+**Please read this as a story, not as a ranking.** Claude Opus made this count, and Opus is one of the players. It also had the most hours
+(123 of 286) and more effort in the test from zero. Per hour of work, the smaller Gemini Neon was level with Opus.
+All numbers, the rules and what is not fair: [The AI team](docs/ai-team.md).
+
 ## Try it
 
 You need GCC 13 and a processor with AVX2.
@@ -113,3 +130,4 @@ python demo/toy.py       # cheapest order: 34.0 points, prices + beam: 46.6
 | [`demo/toy.py`](demo/toy.py) | Small teaching version |
 | [`tools/`](tools) | Test maker, checker, benchmark, and the scripts that draw the pictures |
 | [`docs/how-it-works.md`](docs/how-it-works.md) | The method in detail, and its limits |
+| [`docs/ai-team.md`](docs/ai-team.md) | What each AI model did, how we counted, and why it is not a fair ranking |

@@ -1,4 +1,4 @@
-"""Makes the three drawings of the README: python tools/figures/figures.py"""
+"""Makes the four drawings of the README: python tools/figures/figures.py"""
 import os
 import hero   # run(): one real search of demo/toy.py
 
@@ -89,4 +89,27 @@ def score():
     save("score.svg", 1000, 424, "Best public score by day: 890.4 on December 8, 903.4 on December 15, 912.5 on December 16 after the new idea, 915.1 on December 22", b)
 
 
-prices(); beam(); score()
+# ---- 4. who brought the points (numbers and rules: docs/ai-team.md)
+def team():
+    data = [("Claude Opus", 9.12, 7.62, 10.62), ("Gemini Neon", 2.28, 1.12, 3.43), ("Claude Fable", 1.55, 1.03, 2.07),
+            ("Gemini Carbon", 0.87, 0.00, 1.73), ("GPT Astra", 0.52, 0.52, 0.53), ("Claude Sonnet", 0.15, 0.15, 0.15)]
+    x0, x1, top, row = 190, 900, 104, 46
+    X = lambda v: x0 + v * (x1 - x0) / 11
+    b = text(40, 50, "Points each model brought, December 15 to 22", 20, INK, 700) + text(40, 76, "From 900.5 to 915.0. Thin line: the range for other ways to split shared work", 15, SOFT)
+    bottom = top + row * len(data)
+    for v in (0, 2, 4, 6, 8, 10):
+        b += f'<path d="M{X(v):.1f} {top} V{bottom}" stroke="{GRID}" stroke-width="1"/>' + text(X(v), bottom + 24, v, 14, SOFT, 400, "middle")
+    for i, (name, v, lo, hi) in enumerate(data):
+        y = top + row * i + row / 2
+        w = X(v) - x0
+        r = min(4, w / 2)
+        b += text(x0 - 14, y + 5, name, 16, INK, 400, "end")
+        b += f'<path d="M{x0} {y-11} H{x0+w-r:.1f} q{r:.1f} 0 {r:.1f} {r:.1f} V{y+11-r:.1f} q0 {r:.1f} {-r:.1f} {r:.1f} H{x0} z" fill="{BLUE}"/>'
+        if hi - lo > .1:
+            b += f'<path d="M{X(lo):.1f} {y} H{X(hi):.1f} M{X(lo):.1f} {y-6} v12 M{X(hi):.1f} {y-6} v12" stroke="{BG}" stroke-width="5"/>'
+            b += f'<path d="M{X(lo):.1f} {y} H{X(hi):.1f} M{X(lo):.1f} {y-6} v12 M{X(hi):.1f} {y-6} v12" stroke="{INK}" stroke-width="2"/>'
+        b += text(X(max(v, hi)) + 14, y + 6, f"{v:.1f}", 17, INK, 700)
+    save("ai-team.svg", 1000, bottom + 48, "Points each model brought from December 15 to 22: Opus 9.1, Neon 2.3, Fable 1.6, Carbon 0.9, Astra 0.5, Sonnet 0.1", b)
+
+
+prices(); beam(); score(); team()
