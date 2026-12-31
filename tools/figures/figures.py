@@ -1,6 +1,10 @@
-"""Makes the four drawings of the README: python tools/figures/figures.py"""
+"""Makes the drawings of the README and of the benchmark: python tools/figures/figures.py"""
 import os
+import sys
 import hero   # run(): one real search of demo/toy.py
+
+sys.path.insert(0, os.path.join(hero.ROOT, "benchmark"))
+import count  # noqa: E402  the numbers of the model benchmark
 
 OUT = os.path.join(hero.ROOT, "docs", "images")
 BG, CARD, INK, SOFT, GRID, BLUE, AMBER, RED = "#0b1020", "#121a30", "#f3f6ff", "#aebbd6", "#26324f", "#6ea0ff", "#ffb020", "#ff7a6b"
@@ -89,7 +93,7 @@ def score():
     save("score.svg", 1000, 424, "Best public score by day: 890.4 on December 8, 903.4 on December 15, 912.5 on December 16 after the new idea, 915.1 on December 22", b)
 
 
-# ---- 4. who brought the points (numbers and rules: docs/ai-team.md)
+# ---- 4. who brought the points (numbers and rules: benchmark/README.md)
 def team():
     data = [("Claude Opus", 9.12, 7.62, 10.62), ("Gemini Neon", 2.28, 1.12, 3.43), ("Claude Fable", 1.55, 1.03, 2.07),
             ("Gemini Carbon", 0.87, 0.00, 1.73), ("GPT Astra", 0.52, 0.52, 0.53), ("Claude Sonnet", 0.15, 0.15, 0.15)]
@@ -112,4 +116,42 @@ def team():
     save("ai-team.svg", 1000, bottom + 48, "Points each model brought from December 15 to 22: Opus 9.1, Neon 2.3, Fable 1.6, Carbon 0.9, Astra 0.5, Sonnet 0.1", b)
 
 
-prices(); beam(); score(); team()
+# ---- 5. scoreboard of the model benchmark
+def benchmark():
+    full = {"Opus": "Claude Opus", "Neon": "Gemini Neon", "Fable": "Claude Fable", "Carbon": "Gemini Carbon", "Astra": "GPT Astra", "Sonnet": "Claude Sonnet"}
+    alone, points, kept = count.alone(), count.together(), count.promises()
+    top, row, bottom = 128, 46, 128 + 46 * 6
+    A, P = (lambda v: 180 + (v - 875) * 7.6), (lambda v: 480 + v * 17)
+    b = text(40, 50, "Model benchmark: alone, together, and what a promise is worth", 20, INK, 700)
+    for x, head, note in ((180, "Alone, from zero", "score on Codeforces"), (480, "For the team", "points of 14.5"), (726, "Promises tested again", "one square = one promise")):
+        b += text(x, 88, head, 16, INK, 700) + text(x, 108, note, 14, SOFT)
+    old = alone["old_solver"]
+    b += f'<path d="M{A(old):.1f} {top} V{bottom}" stroke="{SOFT}" stroke-width="1.5" stroke-dasharray="4 4"/>' + text(A(old), bottom + 22, f"our old solver {old:.1f}", 14, SOFT, 400, "middle")
+    b += f'<path d="M{P(0):.1f} {top} V{bottom}" stroke="{GRID}" stroke-width="1"/>'
+    for i, m in enumerate(count.MODELS):
+        y = top + row * i + row / 2
+        b += f'<path d="M40 {y + row / 2} H960" stroke="{GRID}" stroke-width="1"/>' + text(40, y + 5, full[m], 16)
+        if m in alone:
+            left = 890 < alone[m] < old
+            b += f'<circle cx="{A(alone[m]):.1f}" cy="{y}" r="6" fill="{BLUE}"/>' + text(A(alone[m]) + (-14 if left else 14), y + 5, f"{alone[m]:.1f}", 15, INK, 600, "end" if left else "start", EDGE)
+        else:
+            b += text(180, y + 5, "did not take part", 14, SOFT)
+        v = points[m][0]
+        w, r = v * 17, min(4, v * 8)
+        b += f'<path d="M{P(0)} {y-9} H{P(0)+w-r:.1f} q{r:.1f} 0 {r:.1f} {r:.1f} V{y+9-r:.1f} q0 {r:.1f} {-r:.1f} {r:.1f} H{P(0)} z" fill="{BLUE}"/>' + text(P(v) + 10, y + 5, f"{v:.1f}", 15, INK, 600)
+        held, small, wrong = kept[m]
+        for k in range(held + small + wrong):
+            x, z = 726 + k % 13 * 13, y - 11 + k // 13 * 13 if held + small + wrong > 13 else y - 5
+            fill, line = (BLUE, BLUE) if k < held else (BG, BLUE) if k < held + small else (BG, RED)
+            b += f'<rect x="{x + .75}" y="{z + .75}" width="8.5" height="8.5" rx="1.5" fill="{fill}" stroke="{line}" stroke-width="1.5"/>'
+            if k >= held + small: b += f'<path d="M{x + 2.8} {z + 2.8} l4.4 4.4 m0 -4.4 l-4.4 4.4" stroke="{RED}" stroke-width="1.4"/>'
+        b += text(960, y + 5, f"{held} of {held + small + wrong}", 15, INK, 600, "end")
+    y = bottom + 22
+    b += f'<rect x="726.75" y="{y - 9.25}" width="8.5" height="8.5" rx="1.5" fill="{BLUE}"/>' + text(741, y, "held", 14, SOFT)
+    b += f'<rect x="782.75" y="{y - 9.25}" width="8.5" height="8.5" rx="1.5" fill="{BG}" stroke="{BLUE}" stroke-width="1.5"/>' + text(797, y, "smaller", 14, SOFT)
+    b += f'<rect x="858.75" y="{y - 9.25}" width="8.5" height="8.5" rx="1.5" fill="{BG}" stroke="{RED}" stroke-width="1.5"/><path d="M860.8 {y - 7.2} l4.4 4.4 m0 -4.4 l-4.4 4.4" stroke="{RED}" stroke-width="1.4"/>' + text(873, y, "wrong", 14, SOFT)
+    save("benchmark.svg", 1000, bottom + 46, "Model benchmark. Alone: " + ", ".join(f"{m} {alone[m]:.1f}" for m in count.MODELS if m in alone) + ". Points for the team: "
+         + ", ".join(f"{m} {points[m][0]:.1f}" for m in count.MODELS) + ". Promises that held: " + ", ".join(f"{m} {kept[m][0]} of {sum(kept[m])}" for m in count.MODELS), b)
+
+
+prices(); beam(); score(); team(); benchmark()

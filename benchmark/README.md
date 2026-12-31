@@ -1,16 +1,25 @@
-# The AI team: who did what
+# Model benchmark: six AI models, one hard problem
 
-Six AI models worked on this solver from December 8 to 22, 2026: 286 hours of agent work. These numbers come from our own records.
+Six AI models built this solver together from December 8 to 22, 2026, in 286 hours of agent work.
+This page compares them in three ways: alone, together, and by what their promises were worth.
 
-> **The judge is not neutral.** Claude Opus made this count, and Opus is one of the players. The rules were written before the final count,
-> but after reading the notes. This is one contest, not a scientific test.
+![Scoreboard: score alone, points for the team, promises that held](../docs/images/benchmark.svg)
 
 **The models:** Claude Opus 5.5 and Sonnet 5.5 (both 5.6 from December 21), Claude Fable, GPT 6.3 Astra, Gemini 4 Neon and Gemini 4 Carbon.
 
+| Question | Answer |
+|---|---|
+| Best alone, from zero | **Claude Opus** (903.4), close to **GPT Astra** (902.6) |
+| Most points for the team | **Claude Opus** (9.1 of 14.5), but also the most hours |
+| Most points per hour | **Open.** Gemini Neon or Claude Opus, it depends on how shared work is split |
+| Most reliable promises | **GPT Astra** (6 of 6), but only a few were tested |
+
+You can count everything again: `python benchmark/count.py` reads the files in [`data/`](data) and prints the numbers of this page.
+
 ## Test 1: alone, from zero
 
-December 15, one evening. Five models got the same text and did not see each other's work. The score is the best of 2 or 3 tries on the
-25 public tests. Our solver before that evening had 900.54.
+December 15, one evening. Five models got the same text and did not see each other's work. **Codeforces gave the scores**, on the
+25 public tests, and the best of 2 or 3 tries counts. Our solver before that evening had 900.54.
 
 | Model | Effort | Score | Against the old solver | Tries |
 |---|---|---:|---:|---:|
@@ -24,8 +33,10 @@ Not equal: Opus ran at a higher effort. The same program moves by about 0.4 poin
 
 ## Test 2: together, who brought the points
 
-From 900.54 to 915.02 there are 14.5 points. When one model had the idea and another one made it work, both get half.
-The range shows what happens if everything goes to the inventor, or everything to the one who made it work.
+From 900.54 to 915.02 there are 14.5 points. The steps are average scores on Codeforces. When one model had the idea and another one made
+it work, both get half. The range shows what happens if everything goes to the inventor, or everything to the one who made it work.
+
+![Points each model brought, with ranges](../docs/images/ai-team.svg)
 
 | Model | Points | Range | Share | Hours, whole contest |
 |---|---:|---:|---:|---:|
@@ -48,7 +59,7 @@ The first evening is not in these tables. On December 8, Neon brought the solver
 
 ## Test 3: can we trust what it says?
 
-An agent says "this gains 0.08". Later somebody else tests it again. How often was it true?
+An agent says "this gains 0.08". Later it is tested a second time, by another agent or on Codeforces. How often was it true?
 
 | Model | Held | Smaller than promised | Wrong |
 |---|---:|---:|---:|
@@ -61,13 +72,18 @@ An agent says "this gains 0.08". Later somebody else tests it again. How often w
 
 The numbers for the last four are too small for a ranking. The lesson is simple: **about one promise in four did not fully hold**, so somebody else has to test it.
 
-## What is not fair here
+*Held* means: the second result is clearly above zero and at least a third of the promise. *Wrong* means: zero or less.
+Three promises are not counted, because the second test was too noisy.
 
-- A Claude model counted, and a Claude model led the team day by day.
-- Opus had the most hours and often the biggest questions. It also put the parts of the others together.
+## Limits of this benchmark
+
+- **It is our own count, not an independent one.** The points and promises come from the notes of this project, and nobody from outside checked them. Only the scores come from Codeforces.
+- It is one contest and one problem. Another problem can give another order.
+- Opus had the most hours and often the biggest questions. It also put the parts of the others together, and a Claude model led the team day by day.
 - The test from zero was one evening, with one run for each model.
 - Neon and Carbon built on an idea of Opus. Later, Opus built on the work of everybody.
-- The list of promises was picked by hand from our notes. The notes are not in this repository.
+- The list of promises was picked by hand, and the second test was sometimes done by an agent of the same model.
+- How a step is split over its parts is our judgement. For one step (December 17, faster engine) the split is a guess.
 
 ## What I would do next time
 

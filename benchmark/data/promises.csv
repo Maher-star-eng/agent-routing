@@ -1,0 +1,77 @@
+model,promise,promised_gain,error,second_result,second_error,checked_by,result
+Opus,big merge r2c,2.94,0.1,4.31,0.4,Codeforces,held
+Opus,arc repair r3b,1.27,0.13,2.25,0.2,Codeforces,held
+Opus,faster engine r5,0.59,0.1,0.62,0.1,Codeforces,held
+Opus,"pair terms and test 13, r6",0.9,0.1,1.04,0.06,Codeforces,held
+Opus,"submit 10, temperature rule",0.255,0.08,0.15,0.06,Codeforces,held
+Opus,"submit 12, one wide beam",0.07,0.023,-0.004,0.018,Codeforces,wrong
+Opus,merge 9,0.096,0.019,0.19,0.05,Codeforces,held
+Opus,merge 11,0.078,0.019,0.022,0.033,Codeforces,smaller
+Opus,merge 12 and 13 together,0.111,0.019,0.095,0.04,Codeforces,held
+Opus,hotter prices on test 6,0.036,0.012,0.03,0.008,another agent,held
+Opus,extra beam at the end,0.0094,0.0024,0,0.001,Codeforces,wrong
+Opus,population terms,0.078,0.017,0.038,0.008,another agent,held
+Opus,learned guide,0.058,0.01,0.048,0.009,another agent,held
+Opus,repair of the last places,0.0104,0.0025,0.013,0.004,another agent,held
+Opus,joint hindsight table,0.021,0.005,0.017,0.005,another agent,held
+Opus,repair both ends,0.0105,0.0021,0.0025,0.0038,another agent,smaller
+Opus,table bundle gp,0.0047,0.0018,0.0129,0.0049,another agent,unclear
+Opus,"merge 22: same answers, compiles faster",yes/no,,true,,Codeforces,held
+Opus,merge 23,0.0258,0.0117,0.107,0.043,Codeforces,unclear
+Opus,sparse prices on tests 6 and 19,0.0057,0.0024,0.0048,0.0026,another agent,held
+Opus,star + marriage,0.0359,0.0135,0.0506,0.0076,another agent,held
+Opus,"half the price time, same errors",yes/no,,false,,another agent,wrong
+Opus,new beam plan for test 6,0.0058,0.0012,0.0107,0.0025,another agent,held
+Opus,k11: same orders in less time,yes/no,,partly,,another agent,smaller
+Opus,package for tests 10 and 23,0.0088,0.0036,0.0262,0.0114,another agent,unclear
+Opus,shorter prices on test 6,0.0052,0.0009,0.0037,0.0019,another agent,held
+Opus,shorter prices on tests 10 and 23,0.0068,0.0023,0.0071,0.0018,another agent,held
+Opus,shorter finish,0.0052,0.0015,0.0017,0.0024,another agent,smaller
+Neon,first annealing solver,245.4,1,248.0,1,another agent,held
+Neon,multilevel solver,258.8,1,258.3,1,Codeforces,held
+Neon,cold beam version 2,1.48,0.4,1.03,0.4,another agent,held
+Neon,prices + beam for tests 1 2 11 14 15,0.828,0.031,0.81,0.2,Codeforces,held
+Neon,"narrow window engine 12 KB smaller, same answers",yes/no,,true,,Codeforces,held
+Neon,"scout and polish, r3a",0.342,0.1,0.63,0.1,Codeforces,held
+Neon,core 4: several beams in turn,0.119,0.08,0.197,0.052,another agent,held
+Neon,found: one submission was cut by our own clock guard,yes/no,,true,,another agent,held
+Neon,patch N1,0.081,0.0058,-0.0017,0.003,another agent,wrong
+Neon,"patch N6, shorter start",0.019,0.004,0,0.0033,another agent,wrong
+Neon,shorter program without any loss,yes/no,,false,,another agent,wrong
+Neon,"""merge 23 is NOT overfit""",yes/no,,false,,another agent,wrong
+Neon,exact sparse prices,0.0082,0.0039,0.0171,0.0037,another agent,held
+Neon,"1,500 characters freed, same program",yes/no,,true,,another agent,held
+Neon,"""nothing can be improved any more""",yes/no,,false,,another agent,wrong
+Neon,sparse prices on 11 more tests,0.01,0.0037,0.0086,0.0033,another agent,held
+Neon,"faster setup, same orders",yes/no,,true,,Codeforces,held
+Neon,"faster loops, first set",yes/no,,true,,Codeforces,held
+Neon,"faster loops, second set",yes/no,,partly,,Codeforces,smaller
+Neon,three safety guards,yes/no,,true,,another agent,held
+Neon,"two old parts bring nothing, 4,000 characters free",yes/no,,true,,another agent,held
+Neon,"the ""hot false alarm"" costs points",yes/no,,false,,another agent,wrong
+Neon,safe on a slow computer,yes/no,,partly,,another agent,smaller
+Carbon,"exact solver on Astra's base, v1",0.63,0.2,0.504,0.2,another agent,held
+Carbon,solver fg v1,0.474,0.2,0.629,0.2,another agent,held
+Carbon,exact solver v3,2.7,0.4,2.723,0.4,Codeforces,held
+Carbon,settings t09,0.4,0.2,0.336,0.2,another agent,held
+Carbon,settings t02,0.405,0.2,-0.134,0.2,another agent,wrong
+Carbon,cone rescue,1.36,0.4,-0.085,0.22,another agent,wrong
+Carbon,test files that behave like the real ones,yes/no,,true,,another agent,held
+Carbon,prices + beam for tests 4 6 10 16 17,0.839,0.053,0.93,0.25,Codeforces,held
+Fable,locked agents need swaps (try 3),yes/no,,true,,Codeforces,held
+Fable,cause of test 13 found (try 4),2.4,0.5,0,0.3,Codeforces,wrong
+Fable,own engine for test 13 (try 5),2.2,0.5,2.16,0.1,Codeforces,held
+Fable,small patch for test 13 (try 7),2.0,0.5,-0.32,0.1,Codeforces,wrong
+Sonnet,settings a5,0.47,0.2,0.161,0.2,another agent,smaller
+Sonnet,better beam settings (r4),0.102,0.018,0.123,0.028,another agent,held
+Sonnet,r3b is safe and better on new files,0.668,0.049,2.25,0.2,Codeforces,held
+Sonnet,repair of test 13,0.0041,0.0015,0.0015,0.0012,another agent,held
+Sonnet,rescue for tight budgets,yes/no,,true,,another agent,held
+Sonnet,merge 26 is clean,yes/no,,true,,Codeforces,held
+Sonnet,merge 27 is clean and better,0.0125,0.0036,0.0238,0.0047,another agent,held
+Astra,solver astra45,3.34,0.3,3.213,0.3,another agent,held
+Astra,mixed blocks for tests 5 9 12 18 25,0.651,0.1,0.274,0.15,Codeforces,held
+Astra,"faster, byte for byte the same",yes/no,,true,,another agent,held
+Astra,settings for tests 2 4 15 17,0.0703,0.02,0.067,0.011,another agent,held
+Astra,term for agents that run out,0.021,0.0068,0.012,0.007,another agent,held
+Astra,three safety patches,yes/no,,true,,another agent,held

@@ -1,0 +1,36 @@
+step,day,step_name,score_before,score_after,part,idea_from,made_to_work_by,weight
+1,Dec 15,new engine from zero (winner of the blind test),900.54,903.06,annealing with a full scan (try 3),Opus,Opus,1
+2,Dec 16,the big merge,903.06,907.372,"tests 1 2 11 14 15: prices + beam, both directions",Opus,Neon,0.71
+2,Dec 16,the big merge,903.06,907.372,tests 8 19 20 21 24: exact search for narrow windows,Neon,Neon,0.38
+2,Dec 16,the big merge,903.06,907.372,tests 5 9 12 18 25: mixed blocks and reheats,Astra,Astra,0.36
+2,Dec 16,the big merge,903.06,907.372,"tests 4 6 10 16 17: prices + beam, own schedules",Opus,Carbon,1.07
+2,Dec 16,the big merge,903.06,907.372,test 23: found that it needs the same engine,Opus,Carbon,0.66
+2,Dec 16,the big merge,903.06,907.372,"tests 3 7 22: the shared engine, Neon's code",Opus,Neon,0.565
+2,Dec 16,the big merge,903.06,907.372,tests 3 7 22: put in and tested by Opus,Opus,Opus,0.565
+3,Dec 16,one program with six engines,907.372,909.521,test 13: Fable's engine (Fable proved it alone in try 5),Fable,Fable,1.035
+3,Dec 16,one program with six engines,907.372,909.521,test 13: the switch that finds the right engine,Fable,Neon,1.035
+3,Dec 16,one program with six engines,907.372,909.521,tests 2 and 21: beam,Neon,Neon,0.08
+4,Dec 16,quick scout beam and exact polish,909.521,910.148,scout and polish,Neon,Neon,1
+5,Dec 16,repair of the rules between agents inside the beam,910.148,912.4,arc repair,Opus,Opus,1
+6,Dec 17,better beam settings,912.4,912.546,"beam 4,000 and 32,000, warmer end",Sonnet,Sonnet,1
+7,Dec 17,engine 2 to 14 times faster,912.546,913.165,"new prices, new beam, one schedule",Opus,Opus,0.8
+7,Dec 17,engine 2 to 14 times faster,912.546,913.165,30% faster annealing loop,Astra,Astra,0.2
+8,Dec 17,pairs judged together + test 13 repaired,913.165,914.207,"pair terms, slope of test 13",Opus,Opus,1
+9,Dec 17,temperature per test,914.207,914.36,"temperature rule, all likely pairs",Opus,Opus,0.352
+9,Dec 17,temperature per test,914.207,914.36,settings for tests 2 4 15 17,Astra,Astra,0.067
+10,Dec 18-19,nine merges,914.36,914.753,"faster beam, faults, circle correction, population terms",Opus,Opus,0.4195
+10,Dec 18-19,nine merges,914.36,914.753,"term for agents that run out (found by Astra, dropped, found again)",Astra,Opus,0.0105
+11,Dec 20,"learned guide, hindsight, end repair",914.753,914.865,"learned guide .048, hindsight .011, repair .013",Opus,Opus,0.072
+11,Dec 20,"learned guide, hindsight, end repair",914.753,914.865,joint hindsight table,Opus,Opus,0.0085
+11,Dec 20,"learned guide, hindsight, end repair",914.753,914.865,"the same table, half of Astra",Astra,Astra,0.0085
+12,Dec 21,merge 23 and 24,914.865,914.978,"table repair, end windows, new weights, settings",Opus,Opus,0.033
+12,Dec 21,merge 23 and 24,914.865,914.978,"exact sparse prices, and the room for them",Neon,Neon,0.0094
+13,Dec 22,the last night,914.978,915.022,star + marriage,Opus,Opus,0.0506
+13,Dec 22,the last night,914.978,915.022,repair of test 13,Opus,Sonnet,0.0041
+13,Dec 22,the last night,914.978,915.022,sparse prices on tests 6 and 19,Neon,Opus,0.0057
+13,Dec 22,the last night,914.978,915.022,beam plan of test 6,Opus,Opus,0.0058
+13,Dec 22,the last night,914.978,915.022,package for tests 10 and 23,Opus,Opus,0.0088
+13,Dec 22,the last night,914.978,915.022,sparse prices on 11 more tests,Neon,Neon,0.01
+13,Dec 22,the last night,914.978,915.022,faster loops,Neon,Neon,0.0093
+13,Dec 22,the last night,914.978,915.022,"faster loops, another part",Opus,Opus,0.0031
+13,Dec 22,the last night,914.978,915.022,"shorter prices, shorter finish",Opus,Opus,0.0238
