@@ -6,9 +6,10 @@
 *Multi-Agent Collaboration Routing* problem of the [ICPC 2026 Online Challenge 2, powered by Huawei](https://codeforces.com/contest/2291)
 (December 8 to 22, 2026), built by a team of AI agents that I led.
 
-| Public score | 915.10 (first place: 915.41) |
+| **Final place** | **9th of 7,341** |
 |---|---|
-| **Public place** | **24th of 7,341**, provisional: the final on 100 hidden tests is still open |
+| **Final score** | 3680.69 on 100 hidden tests, all solved (first place: 3681.51). Prize winners are not announced yet |
+| **Before the final** | 915.10 on 25 public tests, 24th place (first place: 915.41) |
 | **Last big test** | 3,887 new files, **0 invalid answers** |
 | **Limits** | 5 s, 256 MB, one file of at most 65,535 characters |
 

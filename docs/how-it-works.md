@@ -57,7 +57,7 @@ The program stops after 4.42 of the 5 seconds of processor time.
 
 ## Limits
 
-- **It is not proven to be optimal.** For 72 tiny inputs (3 to 7 agents) we compared it with all possible orders, and it found the best one every time. For 500 agents nobody knows the best order, and the first place had 0.3 points more.
+- **It is not proven to be optimal.** For 72 tiny inputs (3 to 7 agents) we compared it with all possible orders, and it found the best one every time. For 500 agents nobody knows the best order. The first place had 0.3 points more on the 25 public tests and 0.8 more on the 100 final tests.
 - **Budgets with nothing left over.** When the budget is less than about 0.1% above the cheapest order that we knew, it can fail to find a valid order (3 of 50 files at 0.01%, 32 of 50 at 0.001%, none at 0.1%).
 - **Memory.** It needs about 217 MB.
 - **It has settings for the 25 kinds of tests in the contest.** On very different data it still gives valid orders, but it was not tuned for them.
