@@ -8,7 +8,7 @@
 
 | **Final place** | **9th of 7,341** |
 |---|---|
-| **Final score** | 3680.69 on 100 hidden tests, all solved (first place: 3681.51). Prize winners are not announced yet |
+| **Final score** | 3680.69 on 100 hidden tests, with a valid order on every one (first place: 3681.51). Prize winners are not announced yet |
 | **Before the final** | 915.10 on 25 public tests, 24th place (first place: 915.41) |
 | **Last big test** | 3,887 new files, **0 invalid answers** |
 | **Limits** | 5 s, 256 MB, one file of at most 65,535 characters |
